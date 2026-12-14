@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "ビルドするブランチ名もしくはタグ名 (例: `feature/XXX/main` `release20270106`)"
+        description: "ビルドするブランチ名もしくはタグ名 (例: `feature/XXX/main` `releaseXXX`)"
         required: true
         default: main
 
