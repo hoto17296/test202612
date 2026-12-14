@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "ブランチ名もしくはタグ名 (例: `feature/XXX/main` `release20270106`)"
+        description: "デプロイしたいブランチ名もしくはタグ名 (例: `feature/XXX/main` `release20270106`)"
         required: true
         default: main
 
