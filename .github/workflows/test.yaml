@@ -1,0 +1,33 @@
+name: Build image & Push to ACR
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: ブランチ名もしくはタグ名 (例: `feature/XXX/main` `refs/tags/release20250131`)
+        required: true
+        default: main
+
+jobs:
+  build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Resolve ref and image tag
+        env:
+          INPUT_REF: ${{ inputs.ref }}
+        run: |
+          # 入力 ref（ブランチもしくはタグ）を使う
+          REF="${INPUT_REF}"
+          REF="${REF#refs/heads/}"
+          REF="${REF#refs/tags/}"
+          echo "REF=${REF}" >> "$GITHUB_ENV"
+          # イメージのタグに "/" は使えないため "-" に置換する
+          echo "IMAGE_TAG=${REF//\//-}" >> "$GITHUB_ENV"
+
+      - name: Clone repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${REF}" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" src
